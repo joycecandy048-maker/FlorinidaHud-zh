@@ -1,0 +1,29 @@
+name: Build FlorinidaHud-zh
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build FlorinidaHud.renderer
+        shell: cmd
+        run: call renderer\build.cmd
+
+      - name: Upload FlorinidaHud.renderer
+        uses: actions/upload-artifact@v4
+        with:
+          name: FlorinidaHud-zh-0.8.1
+          path: out\FlorinidaHud.renderer
+          if-no-files-found: error
